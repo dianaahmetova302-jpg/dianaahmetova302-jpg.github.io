@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diana Akhmetova · Data Science Portfolio</title>
+<meta name="description" content="Portfolio of Diana Akhmetova: data analysis projects in Python and R.">
+<style>
+  :root {
+    --bg: #ffffff; --text: #1b1d21; --muted: #5d636d; --link: #1c5bb8; --rule: #e2e4e8; --tag: #f1f3f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16181c; --text: #e7e9ec; --muted: #9ba1ab; --link: #7fb0ff; --rule: #2c3036; --tag: #22252a; }
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 17px; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+  main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.02em; }
+  h2 { font-size: 1.35rem; margin: 2.8rem 0 0.4rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.1rem; margin: 0; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 1.2rem 0 0; }
+  .skills { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0.6rem 0 0; list-style: none; }
+  .skills li { background: var(--tag); padding: 0.15rem 0.7rem; border-radius: 99px; font-size: 0.9rem; }
+  .project { padding: 1.3rem 0; border-bottom: 1px solid var(--rule); }
+  .project:last-of-type { border-bottom: 0; }
+  .meta { color: var(--muted); font-size: 0.92rem; margin: 0.15rem 0 0.5rem; }
+  .links { display: flex; gap: 1.1rem; margin: 0.4rem 0 0.6rem; font-size: 0.95rem; }
+  summary { cursor: pointer; color: var(--link); font-size: 0.95rem; }
+  details dl { margin: 0.8rem 0 0; }
+  details dt { font-weight: 600; margin-top: 0.7rem; }
+  details dd { margin: 0.1rem 0 0; }
+  .todo { background: #fff3bf; color: #4a3b00; padding: 0 0.25rem; border-radius: 3px; }
+  ul.plain { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Diana Akhmetova</h1>
+<p>I am a third-year student at SDU with a strong background in mathematics. I work with data in Python and R: I collect it, clean it, build statistical models, and explain the results in plain words.
+<span class="todo">TODO: add one sentence about what you want to do next (internship, master’s, area of interest).</span></p>
+
+<div class="contact">
+  <a href="https://github.com/dianaahmetova302-jpg">GitHub</a>
+  <a href="https://www.linkedin.com/in/diana-akhmetova-63653b249">LinkedIn</a>
+  <span class="todo">TODO: email</span>
+</div>
+
+<h2>Skills</h2>
+<ul class="skills">
+  <li>Python</li><li>pandas</li><li>matplotlib</li><li>seaborn</li><li>Selenium (web scraping)</li>
+  <li>R</li><li>Linear regression</li><li>Logistic regression</li><li>Bayesian statistics</li>
+  <li>LaTeX</li><li>Git &amp; GitHub</li>
+</ul>
+
+<h2>Projects</h2>
+
+<article class="project">
+  <h3><a href="https://github.com/dianaahmetova302-jpg/lamoda-webscraping-project">Lamoda sale: discounts, prices and ratings</a></h3>
+  <p class="meta">Team project with Assanali, Yerkebulan, Anel, Danial and Zhanar. <span class="todo">TODO: check names and write what you did.</span></p>
+  <p>I scraped about 10,000 sale items from a Kazakhstan fashion store and looked for the categories and brands with the biggest discounts.</p>
+  <div class="links"><a href="https://github.com/dianaahmetova302-jpg/lamoda-webscraping-project">Code</a><a href="https://github.com/dianaahmetova302-jpg/lamoda-webscraping-project">Data (CSV)</a></div>
+  <details>
+    <summary>Read the description</summary>
+    <dl>
+      <dt>Question</dt>
+      <dd>Which product categories and brands get the biggest discounts on Lamoda.kz, and is price related to customer rating?</dd>
+      <dt>Data</dt>
+      <dd>Women’s clothing from the sale pages of lamoda.kz, collected with a web scraper. One row is one product. 9,960 rows and 8 variables: category, brand, discount (%), three prices (₸), rating and number of reviews. <span class="todo">TODO: date of collection.</span></dd>
+      <dt>Method</dt>
+      <dd>Selenium to collect the pages, cleaning of prices and ratings, then descriptive statistics and charts with pandas, matplotlib and seaborn. Descriptive methods are enough here because the goal is to compare groups, not to predict.</dd>
+      <dt>Main result</dt>
+      <dd>The average discount is about 47%, and half of the products are discounted by 48% or more. <span class="todo">TODO: add 1–2 sentences from your own charts (top categories, top brands) and one key chart image.</span></dd>
+      <dt>What I learned</dt>
+      <dd>Websites change their layout, so scraping code breaks easily; saving the cleaned data as a CSV keeps the analysis repeatable. Raw data also needs care: about 60% of the products have no rating yet, so they should not be counted as a rating of zero.</dd>
+    </dl>
+  </details>
+</article>
+
+<article class="project">
+  <h3><a href="https://github.com/dianaahmetova302-jpg/gutenbergproj">Project Gutenberg text analysis</a></h3>
+  <p class="meta"><span class="todo">TODO: one line about the project and teammates, if any.</span></p>
+  <div class="links"><a href="https://github.com/dianaahmetova302-jpg/gutenbergproj">Code</a></div>
+  <details>
+    <summary>Read the description</summary>
+    <dl>
+      <dt>Question</dt><dd><span class="todo">TODO</span></dd>
+      <dt>Data</dt><dd><span class="todo">TODO: source, what one row is, number of rows and variables.</span></dd>
+      <dt>Method</dt><dd><span class="todo">TODO</span></dd>
+      <dt>Main result</dt><dd><span class="todo">TODO: 2–3 sentences and one key chart.</span></dd>
+      <dt>What I learned</dt><dd><span class="todo">TODO</span></dd>
+    </dl>
+  </details>
+</article>
+
+<article class="project">
+  <h3>Chicago traffic crashes: logistic regression</h3>
+  <p class="meta">Course project, Modern Regression Analysis (SDS 307).</p>
+  <div class="links"><span class="todo">TODO: link to the GitHub repository</span></div>
+  <details>
+    <summary>Read the description</summary>
+    <dl>
+      <dt>Question</dt><dd><span class="todo">TODO: what you predicted with logistic regression.</span></dd>
+      <dt>Data</dt><dd>Traffic Crashes dataset from the City of Chicago open data portal. <span class="todo">TODO: number of rows and variables, what one row is.</span></dd>
+      <dt>Method</dt><dd>Logistic regression. <span class="todo">TODO: why this model fits the question.</span></dd>
+      <dt>Main result</dt><dd><span class="todo">TODO: 2–3 sentences and one key chart.</span></dd>
+      <dt>What I learned</dt><dd><span class="todo">TODO</span></dd>
+    </dl>
+  </details>
+</article>
+
+<h2>Education and achievements</h2>
+<ul class="plain">
+  <li>3rd-year student, SDU. <span class="todo">TODO: program name.</span></li>
+  <li><span class="todo">TODO: certificates, courses, work experience, awards (delete this line if none).</span></li>
+</ul>
+
+</main>
+</body>
+</html>
