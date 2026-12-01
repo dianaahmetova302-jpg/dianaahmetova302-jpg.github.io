@@ -35,31 +35,34 @@
   details dt { font-weight: 600; margin-top: 0.7rem; }
   details dd { margin: 0.1rem 0 0; }
   .todo { background: #fff3bf; color: #4a3b00; padding: 0 0.25rem; border-radius: 3px; }
+  figure { margin: 1.2rem 0 0; }
+  figure img { max-width: 100%; height: auto; display: block; }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
   ul.plain { padding-left: 1.2rem; margin: 0.4rem 0 0; }
 </style>
 </head>
 <body>
 <main>
-
+ 
 <h1>Diana Akhmetova</h1>
 <p>I am a third-year student at SDU with a strong background in mathematics. I work with data in Python and R: I collect it, clean it, build statistical models, and explain the results in plain words.
 <span class="todo">TODO: add one sentence about what you want to do next (internship, master’s, area of interest).</span></p>
-
+ 
 <div class="contact">
   <a href="https://github.com/dianaahmetova302-jpg">GitHub</a>
   <a href="https://www.linkedin.com/in/diana-akhmetova-63653b249">LinkedIn</a>
-  <a href="dianaahmetova302@gmail.com">dianaahmetova302@gmail.com</a>
+  <span class="todo">TODO: email</span>
 </div>
-
+ 
 <h2>Skills</h2>
 <ul class="skills">
   <li>Python</li><li>pandas</li><li>matplotlib</li><li>seaborn</li><li>Selenium (web scraping)</li>
   <li>R</li><li>Linear regression</li><li>Logistic regression</li><li>Bayesian statistics</li>
   <li>LaTeX</li><li>Git &amp; GitHub</li>
 </ul>
-
+ 
 <h2>Projects</h2>
-
+ 
 <article class="project">
   <h3><a href="https://github.com/dianaahmetova302-jpg/lamoda-webscraping-project">Lamoda sale: discounts, prices and ratings</a></h3>
   <p class="meta">Team project with Assanali, Yerkebulan, Anel, Danial and Zhanar. <span class="todo">TODO: check names and write what you did.</span></p>
@@ -81,7 +84,7 @@
     </dl>
   </details>
 </article>
-
+ 
 <article class="project">
   <h3><a href="https://github.com/dianaahmetova302-jpg/gutenbergproj">Project Gutenberg text analysis</a></h3>
   <p class="meta"><span class="todo">TODO: one line about the project and teammates, if any.</span></p>
@@ -97,29 +100,44 @@
     </dl>
   </details>
 </article>
-
+ 
 <article class="project">
-  <h3>Chicago traffic crashes: logistic regression</h3>
-  <p class="meta">Course project, Modern Regression Analysis (SDS 307).</p>
-  <div class="links"><span class="todo">TODO: link to the GitHub repository</span></div>
+  <h3><a href="https://github.com/dianaahmetova302-jpg/chicago-crashes-logistic-regression">Chicago traffic crashes: what is linked to injuries?</a></h3>
+  <p class="meta">Individual course project, Modern Regression Analysis (SDS 307).</p>
+  <p>I used logistic regression on about 108,000 crashes from 2025 to see which road conditions go together with injuries, and what happens when a model has to find the rare injury crashes.</p>
+  <div class="links">
+    <a href="https://github.com/dianaahmetova302-jpg/chicago-crashes-logistic-regression">Code</a>
+    <a href="https://github.com/dianaahmetova302-jpg/chicago-crashes-logistic-regression/blob/main/HW2_report.pdf">Report (PDF)</a>
+    <a href="https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if">Data</a>
+  </div>
   <details>
     <summary>Read the description</summary>
     <dl>
-      <dt>Question</dt><dd><span class="todo">TODO: what you predicted with logistic regression.</span></dd>
-      <dt>Data</dt><dd>Traffic Crashes dataset from the City of Chicago open data portal. <span class="todo">TODO: number of rows and variables, what one row is.</span></dd>
-      <dt>Method</dt><dd>Logistic regression. <span class="todo">TODO: why this model fits the question.</span></dd>
-      <dt>Main result</dt><dd><span class="todo">TODO: 2–3 sentences and one key chart.</span></dd>
-      <dt>What I learned</dt><dd><span class="todo">TODO</span></dd>
+      <dt>Question</dt>
+      <dd>How are the posted speed limit, the type of road, the traffic control, the road surface and the lighting linked to the chance that a reported crash involves an injury?</dd>
+      <dt>Data</dt>
+      <dd>“Traffic Crashes – Crashes” from the City of Chicago Data Portal, downloaded on 19 November 2026. One row is one reported crash. After cleaning, 108,682 crashes from 2025 remain; 16.45% of them involved an injury. I used 6 predictors, which become 25 columns after encoding the categories.</dd>
+      <dt>Method</dt>
+      <dd>Logistic regression with scikit-learn, because the outcome is yes or no (injury or no injury) and the results can be explained as changes in odds. I trained a simple model (speed limit and road type) and a full model with 6 predictors. I tried class weighting to help the model notice the rare injury crashes, and three strengths of regularization (a penalty that keeps coefficients small). The data were split 70% for training and 30% for testing.</dd>
+      <dt>Main result</dt>
+      <dd>Crashes on roads with higher speed limits and at four-way and T-intersections were more often linked to injuries; a 10 mph higher limit goes with about 29% higher injury odds. The standard model was right 83.55% of the time but never found a single injury crash, because “no injury” is the most common answer. With class weighting the model found 64% of injury crashes, but only about one in four of its injury warnings was correct. Which model is better depends on whether missing an injury or raising a false alarm costs more.</dd>
+      <dt>What I learned</dt>
+      <dd>High accuracy can be misleading when one outcome is much more common than the other, so the right measure depends on the cost of each kind of mistake.</dd>
     </dl>
+    <figure>
+      <img src="images/chicago-injury-rate-speed-limit.png" alt="Line chart: share of crashes with an injury by posted speed limit, rising from about 6% at 10 mph to about 24% at 40 mph">
+      <figcaption>Share of crashes with an injury by posted speed limit (training data, 2025).</figcaption>
+    </figure>
   </details>
 </article>
-
+ 
 <h2>Education and achievements</h2>
 <ul class="plain">
   <li>3rd-year student, SDU. <span class="todo">TODO: program name.</span></li>
   <li><span class="todo">TODO: certificates, courses, work experience, awards (delete this line if none).</span></li>
 </ul>
-
+ 
 </main>
 </body>
 </html>
+ 
