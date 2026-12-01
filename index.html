@@ -43,26 +43,26 @@
 </head>
 <body>
 <main>
- 
+
 <h1>Diana Akhmetova</h1>
-<p>I am a third-year student at SDU with a strong background in mathematics. I work with data in Python and R: I collect it, clean it, build statistical models, and explain the results in plain words.
+<p>I am a third-year bachelor’s student at SDU with a strong background in mathematics. I work with data in Python and R: I collect it, clean it, build statistical models, and explain the results in plain words.
 <span class="todo">TODO: add one sentence about what you want to do next (internship, master’s, area of interest).</span></p>
- 
+
 <div class="contact">
   <a href="https://github.com/dianaahmetova302-jpg">GitHub</a>
   <a href="https://www.linkedin.com/in/diana-akhmetova-63653b249">LinkedIn</a>
-  <span class="todo">TODO: email</span>
+  <a href="mailto:dianaahmetova302@gmail.com">dianaahmetova302@gmail.com</a>
 </div>
- 
+
 <h2>Skills</h2>
 <ul class="skills">
   <li>Python</li><li>pandas</li><li>matplotlib</li><li>seaborn</li><li>Selenium (web scraping)</li>
   <li>R</li><li>Linear regression</li><li>Logistic regression</li><li>Bayesian statistics</li>
   <li>LaTeX</li><li>Git &amp; GitHub</li>
 </ul>
- 
+
 <h2>Projects</h2>
- 
+
 <article class="project">
   <h3><a href="https://github.com/dianaahmetova302-jpg/lamoda-webscraping-project">Lamoda sale: discounts, prices and ratings</a></h3>
   <p class="meta">Team project with Assanali, Yerkebulan, Anel, Danial and Zhanar. <span class="todo">TODO: check names and write what you did.</span></p>
@@ -84,23 +84,37 @@
     </dl>
   </details>
 </article>
- 
+
 <article class="project">
-  <h3><a href="https://github.com/dianaahmetova302-jpg/gutenbergproj">Project Gutenberg text analysis</a></h3>
-  <p class="meta"><span class="todo">TODO: one line about the project and teammates, if any.</span></p>
-  <div class="links"><a href="https://github.com/dianaahmetova302-jpg/gutenbergproj">Code</a></div>
+  <h3><a href="https://github.com/dianaahmetova302-jpg/almaty-temperature-regression">Predicting hourly temperature in Almaty</a></h3>
+  <p class="meta">Individual course project, Modern Regression Analysis (SDS 307).</p>
+  <p>I collected six years of hourly weather data and compared three regression models that estimate the air temperature.</p>
+  <div class="links">
+    <a href="https://github.com/dianaahmetova302-jpg/almaty-temperature-regression">Code</a>
+    <a href="https://github.com/dianaahmetova302-jpg/almaty-temperature-regression/blob/main/HW1_report.pdf">Report (PDF)</a>
+    <a href="https://open-meteo.com/en/docs/historical-weather-api">Data source</a>
+  </div>
   <details>
     <summary>Read the description</summary>
     <dl>
-      <dt>Question</dt><dd><span class="todo">TODO</span></dd>
-      <dt>Data</dt><dd><span class="todo">TODO: source, what one row is, number of rows and variables.</span></dd>
-      <dt>Method</dt><dd><span class="todo">TODO</span></dd>
-      <dt>Main result</dt><dd><span class="todo">TODO: 2–3 sentences and one key chart.</span></dd>
-      <dt>What I learned</dt><dd><span class="todo">TODO</span></dd>
+      <dt>Question</dt>
+      <dd>Can the hourly air temperature in Almaty be estimated from weather conditions and the time of day and year, and how much do these details help compared with simply using the temperature at the same hour on the previous day?</dd>
+      <dt>Data</dt>
+      <dd>Hourly data from the Open-Meteo Historical Weather API for Almaty, from 1 January 2020 to 31 December 2025, collected on 11 October 2026. One row is one hour. There are 52,608 rows and 20 columns; the target is the air temperature at 2 metres above the ground, in °C.</dd>
+      <dt>Method</dt>
+      <dd>Three linear regression models: M1 uses only the temperature 24 hours earlier; M2 uses 25 features such as humidity, pressure, cloud cover, wind, season and hour of the day; M3 adds a squared term to M1 to allow a curve. I trained the models on 2020–2024 and tested them on 2025, so the model never sees the future. Linear regression is easy to explain, because each coefficient shows how one feature changes the estimate.</dd>
+      <dt>Main result</dt>
+      <dd>M2 was the best: on the 2025 data its typical error was 2.0 °C (R² = 0.956, which means it explains about 96% of the ups and downs of temperature). That is about 20% smaller than the error of M1 (2.5 °C). The squared term in M3 made almost no difference. The biggest miss was on 11 December 2025, when M2 estimated −3.8 °C and the real temperature was −16.8 °C.</dd>
+      <dt>What I learned</dt>
+      <dd>Testing on a later period gives an honest picture of performance, and extra information helped more than a more complicated shape of the same variable. Looking at the biggest mistakes, not only the average, shows where a model fails.</dd>
     </dl>
+    <figure>
+      <img src="images/almaty-actual-vs-predicted.png" alt="Three scatter plots of actual versus predicted temperature for models M1, M2 and M3; M2 points lie closest to the line of perfect prediction">
+      <figcaption>Actual and predicted temperature in 2025 for the three models (°C). Points closer to the red line are better.</figcaption>
+    </figure>
   </details>
 </article>
- 
+
 <article class="project">
   <h3><a href="https://github.com/dianaahmetova302-jpg/chicago-crashes-logistic-regression">Chicago traffic crashes: what is linked to injuries?</a></h3>
   <p class="meta">Individual course project, Modern Regression Analysis (SDS 307).</p>
@@ -130,14 +144,13 @@
     </figure>
   </details>
 </article>
- 
+
 <h2>Education and achievements</h2>
 <ul class="plain">
-  <li>3rd-year student, SDU. <span class="todo">TODO: program name.</span></li>
-  <li><span class="todo">TODO: certificates, courses, work experience, awards (delete this line if none).</span></li>
+  <li>Bachelor’s student, SDU (3rd year).</li>
+  <li>Certificate: <a href="https://coursera.org/verify/CWT1M8IIH6VG">Supervised Machine Learning: Regression and Classification</a>, DeepLearning.AI and Stanford Online (Coursera), November 2026.</li>
 </ul>
- 
+
 </main>
 </body>
 </html>
- 
