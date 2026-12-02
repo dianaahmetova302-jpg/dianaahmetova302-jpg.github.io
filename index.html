@@ -28,6 +28,10 @@
   .skills li { background: var(--tag); padding: 0.15rem 0.7rem; border-radius: 99px; font-size: 0.9rem; }
   .project { padding: 1.3rem 0; border-bottom: 1px solid var(--rule); }
   .project:last-of-type { border-bottom: 0; }
+  .project { display: grid; grid-template-columns: 84px 1fr; gap: 1.2rem; align-items: start; }
+  .thumb { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); background: #fff; margin-top: 0.15rem; }
+  .pbody { min-width: 0; }
+  @media (max-width: 30rem) { .project { grid-template-columns: 56px 1fr; gap: 0.8rem; } .thumb { width: 56px; height: 56px; } }
   .meta { color: var(--muted); font-size: 0.92rem; margin: 0.15rem 0 0.5rem; }
   .links { display: flex; gap: 1.1rem; margin: 0.4rem 0 0.6rem; font-size: 0.95rem; }
   summary { cursor: pointer; color: var(--link); font-size: 0.95rem; }
@@ -38,6 +42,7 @@
   figure { margin: 1.2rem 0 0; }
   figure img { max-width: 100%; height: auto; display: block; }
   figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
+  .credit { color: var(--muted); font-size: 0.82rem; margin: 2.5rem 0 0; }
   ul.plain { padding-left: 1.2rem; margin: 0.4rem 0 0; }
 </style>
 </head>
@@ -45,8 +50,7 @@
 <main>
 
 <h1>Diana Akhmetova</h1>
-<p>I am a third-year bachelor’s student at SDU with a strong background in mathematics. I work with data in Python and R: I collect it, clean it, build statistical models, and explain the results in plain words.
-<span class="todo">TODO: add one sentence about what you want to do next (internship, master’s, area of interest).</span></p>
+<p>I am a third-year bachelor’s student at SDU with a strong background in mathematics. I work with data in Python and R: I collect it, clean it, build statistical models, and explain the results in plain words. I’m looking for a data science internship where I can apply statistics and machine learning to real-world problems.</p>
 
 <div class="contact">
   <a href="https://github.com/dianaahmetova302-jpg">GitHub</a>
@@ -64,28 +68,37 @@
 <h2>Projects</h2>
 
 <article class="project">
+  <img class="thumb" src="images/thumb-lamoda.jpg" alt="" width="84" height="84">
+  <div class="pbody">
   <h3><a href="https://github.com/dianaahmetova302-jpg/lamoda-webscraping-project">Lamoda sale: discounts, prices and ratings</a></h3>
-  <p class="meta">Team project with Assanali, Yerkebulan, Anel, Danial and Zhanar. <span class="todo">TODO: check names and write what you did.</span></p>
+  <p class="meta">Team project with Assanali, Yerkebulan, Anel, Danial and Zhanar.</p>
   <p>I scraped about 10,000 sale items from a Kazakhstan fashion store and looked for the categories and brands with the biggest discounts.</p>
-  <div class="links"><a href="https://github.com/dianaahmetova302-jpg/lamoda-webscraping-project">Code</a><a href="https://github.com/dianaahmetova302-jpg/lamoda-webscraping-project">Data (CSV)</a></div>
+  <div class="links"><a href="https://github.com/dianaahmetova302-jpg/lamoda-webscraping-project">Code</a><a href="https://github.com/dianaahmetova302-jpg/lamoda-webscraping-project">Data (CSV)</a><a href="https://www.lamoda.kz/">Data source</a></div>
   <details>
     <summary>Read the description</summary>
     <dl>
       <dt>Question</dt>
       <dd>Which product categories and brands get the biggest discounts on Lamoda.kz, and is price related to customer rating?</dd>
       <dt>Data</dt>
-      <dd>Women’s clothing from the sale pages of lamoda.kz, collected with a web scraper. One row is one product. 9,960 rows and 8 variables: category, brand, discount (%), three prices (₸), rating and number of reviews. <span class="todo">TODO: date of collection.</span></dd>
+      <dd>Women’s clothing from the sale pages of <a href="https://www.lamoda.kz/">lamoda.kz</a>, collected with a web scraper. One row is one product. 9,960 rows and 8 variables: category, brand, discount (%), three prices (₸), rating and number of reviews.</dd>
       <dt>Method</dt>
       <dd>Selenium to collect the pages, cleaning of prices and ratings, then descriptive statistics and charts with pandas, matplotlib and seaborn. Descriptive methods are enough here because the goal is to compare groups, not to predict.</dd>
       <dt>Main result</dt>
-      <dd>The average discount is about 47%, and half of the products are discounted by 48% or more. <span class="todo">TODO: add 1–2 sentences from your own charts (top categories, top brands) and one key chart image.</span></dd>
+      <dd>The average discount is about 47%, and half of the products are discounted by 48% or more. Discounts differ by category. Among categories with at least 100 products, bras (58% on average), suits and sets (52%) and jeans (51%) have the deepest discounts, while windbreakers (42%) and jackets (44%) have the smallest. Brands differ even more: among brands with at least 30 products, Oiro averages 83% off and Sensana 72%, while The North Face averages only 27%. This is a snapshot of the sale pages at the time of collection, so the numbers will change as the sale changes.</dd>
       <dt>What I learned</dt>
       <dd>Websites change their layout, so scraping code breaks easily; saving the cleaned data as a CSV keeps the analysis repeatable. Raw data also needs care: about 60% of the products have no rating yet, so they should not be counted as a rating of zero.</dd>
     </dl>
+    <figure>
+      <img src="images/lamoda-discount-by-category.png" alt="Bar chart of average discount by category: bras 58%, suits and sets 52%, jeans 51%, down to windbreakers 42%">
+      <figcaption>Average discount by category on Lamoda.kz (%). Dark bars are the six highest categories, light bars the four lowest.</figcaption>
+    </figure>
   </details>
+</div>
 </article>
 
 <article class="project">
+  <img class="thumb" src="images/thumb-almaty.jpg" alt="" width="84" height="84">
+  <div class="pbody">
   <h3><a href="https://github.com/dianaahmetova302-jpg/almaty-temperature-regression">Predicting hourly temperature in Almaty</a></h3>
   <p class="meta">Individual course project, Modern Regression Analysis (SDS 307).</p>
   <p>I collected six years of hourly weather data and compared three regression models that estimate the air temperature.</p>
@@ -113,9 +126,12 @@
       <figcaption>Actual and predicted temperature in 2025 for the three models (°C). Points closer to the red line are better.</figcaption>
     </figure>
   </details>
+</div>
 </article>
 
 <article class="project">
+  <img class="thumb" src="images/thumb-chicago.jpg" alt="" width="84" height="84">
+  <div class="pbody">
   <h3><a href="https://github.com/dianaahmetova302-jpg/chicago-crashes-logistic-regression">Chicago traffic crashes: what is linked to injuries?</a></h3>
   <p class="meta">Individual course project, Modern Regression Analysis (SDS 307).</p>
   <p>I used logistic regression on about 108,000 crashes from 2025 to see which road conditions go together with injuries, and what happens when a model has to find the rare injury crashes.</p>
@@ -143,6 +159,7 @@
       <figcaption>Share of crashes with an injury by posted speed limit (training data, 2025).</figcaption>
     </figure>
   </details>
+</div>
 </article>
 
 <h2>Education and achievements</h2>
@@ -151,6 +168,7 @@
   <li>Certificate: <a href="https://coursera.org/verify/CWT1M8IIH6VG">Supervised Machine Learning: Regression and Classification</a>, DeepLearning.AI and Stanford Online (Coursera), November 2026.</li>
 </ul>
 
+<p class="credit">Round preview images come from the Lamoda, Open-Meteo and Chicago Data Portal websites.</p>
 </main>
 </body>
 </html>
