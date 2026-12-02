@@ -1,0 +1,28 @@
+{
+  "title": "AI & Social Media Impact: Student Health & Grades",
+  "creator": "Srimathy Sivanessan",
+  "version": 1,
+  "release_date": "2026-09-05T16:30:30.907Z",
+  "source_url": "https://www.kaggle.com/datasets/srisyra02/ai-and-social-media-impact-student-health-and-grades",
+  "metadata_url": "https://www.kaggle.com/api/v1/datasets/view/srisyra02/ai-and-social-media-impact-student-health-and-grades",
+  "checked_date": "2026-11-29",
+  "license": "CC0: Public Domain",
+  "tags": [
+    "classification",
+    "education",
+    "artificial intelligence",
+    "synthetic",
+    "mental health"
+  ],
+  "file_in_version_1_download": "AI_SocialMedia_Student_Dataset.csv",
+  "sha256": "f0dbe0f6e1a45d4851e0495a2f9851786809adc81a649ee41923f8f827026b00",
+  "files_in_official_archive": 1,
+  "documented_by_publisher": "The public description gives purpose, broad variables and N. The version 1 download contains the CSV.",
+  "not_documented_in_card_or_download": [
+    "profile generator",
+    "Mental_Health_Score formula",
+    "whether hours enter the score",
+    "clinical validation"
+  ],
+  "scope": "Kaggle rows and the two separately generated teaching populations have distinct origins."
+}
